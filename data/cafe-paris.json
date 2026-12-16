@@ -1,0 +1,48 @@
+{
+  "id": "cafe-paris",
+  "language": "fr",
+  "currency": "DA",
+  "theme": {
+    "primaryColor": "#6f4e37",
+    "secondaryColor": "#2c1e16",
+    "backgroundColor": "#faf7f2"
+  },
+  "business": {
+    "name": "Café Le Parisien",
+    "logo": "https://cdn-icons-png.flaticon.com/512/924/924514.png",
+    "description": "Café de spécialité, viennoiseries artisanales et douceurs maison.",
+    "whatsapp": "213555111222"
+  },
+  "orderSettings": {
+    "enableCustomerName": true,
+    "enableOrderType": true,
+    "orderTypes": ["Sur place (Table)", "À emporter", "Livraison"],
+    "enableDeliveryAddress": true,
+    "deliveryFee": 150,
+    "enableNotes": true
+  },
+  "categories": [
+    { "id": "coffee", "name": "Cafés & Boissons" },
+    { "id": "pastry", "name": "Pâtisseries" }
+  ],
+  "products": [
+    {
+      "id": "c1",
+      "categoryId": "coffee",
+      "name": "Cappuccino Artisanal",
+      "description": "Expresso double origine avec mousse de lait onctueuse.",
+      "price": 250,
+      "image": "https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=500&q=80",
+      "available": true
+    },
+    {
+      "id": "c2",
+      "categoryId": "pastry",
+      "name": "Croissant au Beurre",
+      "description": "Feuilletage croustillant au beurre fin, cuit ce matin.",
+      "price": 150,
+      "image": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500&q=80",
+      "available": true
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "pizzeria-roma",
+  "language": "ar",
+  "currency": "د.ج",
+  "theme": {
+    "primaryColor": "#c1121f",
+    "secondaryColor": "#111827",
+    "backgroundColor": "#f4f5f7"
+  },
+  "business": {
+    "name": "بيتزيريا روما - Pizzeria Roma",
+    "logo": "https://cdn-icons-png.flaticon.com/512/3075/3075977.png",
+    "description": "بيتزا ساخنة ومشروبات باردة يومياً.",
+    "whatsapp": "213555223344"
+  },
+  "orderSettings": {
+    "enableCustomerName": true,
+    "enableOrderType": true,
+    "orderTypes": ["سفري (Takeaway)", "توصيل للمنزل"],
+    "enableDeliveryAddress": true,
+    "deliveryFee": 200,
+    "enableNotes": true
+  },
+  "categories": [
+    { "id": "pizza", "name": "البيتزا" },
+    { "id": "drinks", "name": "المشروبات" }
+  ],
+  "products": [
+    {
+      "id": "rm1",
+      "categoryId": "pizza",
+      "name": "بيتزا أربعة أجبان",
+      "description": "مزيج أجبان غني على عجينة مقرمشة.",
+      "price": 900,
+      "image": "https://jaribalwasfa.com/wp-content/uploads/2019/12/%D8%A7%D9%84%D8%A8%D9%8A%D8%AA%D8%B2%D8%A7-%D8%A7%D9%84%D8%A7%D9%8A%D8%B7%D8%A7%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D8%A3%D8%B5%D9%84%D9%8A%D8%A9.jpg",
+      "available": true
+    }
+  ]
+}

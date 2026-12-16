@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>جاري التحميل...</title>
+  <!-- Google Fonts: Cairo للعربية و Plus Jakarta Sans للفرنسية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- شاشة التحميل / الخطأ -->
+  <div id="status-screen" class="status-screen">
+    <div class="loader" id="loader"></div>
+    <p id="status-message">جاري تحميل القائمة...</p>
+  </div>
+
+  <!-- المحتوى الرئيسي للتطبيق -->
+  <div id="app" class="app-container hidden">
+    
+    <!-- رأس الصفحة (معلومات المحل) -->
+    <header class="store-header">
+      <div class="header-content">
+        <img id="store-logo" src="" alt="Logo" class="store-logo" />
+        <div class="store-info">
+          <h1 id="store-name"></h1>
+          <p id="store-desc"></p>
+        </div>
+      </div>
+      <!-- شريط البحث السريع -->
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="" autocomplete="off" />
+      </div>
+    </header>
+
+    <!-- شريط التصنيفات الثابت -->
+    <nav class="categories-nav" id="categories-nav"></nav>
+
+    <!-- شبكة المنتجات -->
+    <main class="products-container" id="products-container"></main>
+
+    <!-- زر السلة الثابت أسفل الشاشة -->
+    <div id="floating-cart-bar" class="floating-cart-bar hidden">
+      <button id="open-cart-btn" class="floating-cart-btn">
+        <div class="cart-badge-group">
+          <span id="cart-count-badge" class="badge">0</span>
+          <span id="view-cart-label">عرض السلة</span>
+        </div>
+        <span id="floating-total" class="floating-total">0</span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- نافذة السلة وإتمام الطلب (Bottom Sheet / Modal) -->
+  <div id="cart-modal" class="modal-overlay hidden">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="cart-modal-title">سلة المشتريات</h2>
+        <button id="close-cart-btn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- قائمة العناصر داخل السلة -->
+        <div id="cart-items-list" class="cart-items-list"></div>
+
+        <!-- ملخص الفاتورة -->
+        <div class="bill-summary" id="bill-summary">
+          <div class="bill-row">
+            <span id="subtotal-label">المجموع الفرعي</span>
+            <span id="subtotal-val">0</span>
+          </div>
+          <div class="bill-row hidden" id="delivery-fee-row">
+            <span id="delivery-label">رسوم التوصيل</span>
+            <span id="delivery-val">0</span>
+          </div>
+          <div class="bill-row total-row">
+            <span id="total-label">المجموع الإجمالي</span>
+            <span id="total-val">0</span>
+          </div>
+        </div>
+
+        <!-- نموذج بيانات الزبون الديناميكي -->
+        <form id="checkout-form" class="checkout-form">
+          <div class="form-group hidden" id="group-name">
+            <label for="customer-name" id="label-name"></label>
+            <input type="text" id="customer-name" />
+          </div>
+
+          <div class="form-group hidden" id="group-order-type">
+            <label for="order-type" id="label-order-type"></label>
+            <select id="order-type"></select>
+          </div>
+
+          <div class="form-group hidden" id="group-address">
+            <label for="customer-address" id="label-address"></label>
+            <input type="text" id="customer-address" />
+          </div>
+
+          <div class="form-group hidden" id="group-notes">
+            <label for="customer-notes" id="label-notes"></label>
+            <textarea id="customer-notes" rows="2"></textarea>
+          </div>
+
+          <button type="submit" id="whatsapp-submit-btn" class="whatsapp-btn">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            </svg>
+            <span id="submit-btn-text">إرسال الطلب عبر WhatsApp</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

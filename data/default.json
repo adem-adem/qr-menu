@@ -1,0 +1,85 @@
+{
+  "id": "default",
+  "language": "ar",
+  "currency": "د.ج",
+  "theme": {
+    "primaryColor": "#d92b2b",
+    "secondaryColor": "#111827",
+    "backgroundColor": "#f4f5f7"
+  },
+  "business": {
+    "name": "فلاما كيتشن - Flamma Kitchen",
+    "logo": "https://cdn-icons-png.flaticon.com/512/3075/3075977.png",
+    "description": "بيتزا بعجينة مخمرة بعناية، برجر مشوي على اللهب، ومشروبات باردة منعشة.",
+    "whatsapp": "213555000000"
+  },
+  "orderSettings": {
+    "enableCustomerName": true,
+    "enableOrderType": true,
+    "orderTypes": ["داخل المطعم", "سفري (Takeaway)", "توصيل للمنزل"],
+    "enableDeliveryAddress": true,
+    "deliveryFee": 250,
+    "enableNotes": true
+  },
+  "categories": [
+    { "id": "pizza", "name": "البيتزا" },
+    { "id": "burgers", "name": "البرجر" },
+    { "id": "drinks", "name": "المشروبات" }
+  ],
+  "products": [
+    {
+      "id": "pz1",
+      "categoryId": "pizza",
+      "name": "بيتزا مارغريتا إيطالية",
+      "description": "صلصة طماطم متبلة، جبن موزاريلا غني، ريحان طازج، وزيت زيتون بكر.",
+      "price": 850,
+      "image": "https://jaribalwasfa.com/wp-content/uploads/2019/12/%D8%A7%D9%84%D8%A8%D9%8A%D8%AA%D8%B2%D8%A7-%D8%A7%D9%84%D8%A7%D9%8A%D8%B7%D8%A7%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D8%A3%D8%B5%D9%84%D9%8A%D8%A9.jpg",
+      "available": true
+    },
+    {
+      "id": "pz2",
+      "categoryId": "pizza",
+      "name": "بيتزا متوسطية بالخضار",
+      "description": "فلفل ملون، زيتون أسود، طماطم كرزية، فطر، وطبقة موزاريلا ذهبية.",
+      "price": 950,
+      "image": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Pizza_Pizza%27s_Meditteranean_Vegetarian.jpg?utm_source=ar.wikipedia.org&utm_campaign=index&utm_content=original",
+      "available": true
+    },
+    {
+      "id": "bg1",
+      "categoryId": "burgers",
+      "name": "برجر لحم بالجبن المذاب",
+      "description": "شريحة لحم بقري مشوية، جبن شيدر غني، خس مقرمش، وصلصة خاصة.",
+      "price": 750,
+      "image": "https://images.arla.com/recordid/C2988878-79A5-4917-B4E94026A7F77B9B/kraft-x-hassans-juicy-beef-burger-special-edition.jpg",
+      "available": true
+    },
+    {
+      "id": "bg2",
+      "categoryId": "burgers",
+      "name": "برجر إمنتال الكلاسيكي",
+      "description": "لحم بقري طري مع جبن إمنتال، بصل متبل، ولمسة صوص مدخن في خبز بريوش.",
+      "price": 820,
+      "image": "https://images.arla.com/recordid/49F321F2-7DC3-478A-B8292E5B9D74684A/beef-burger-with-emmental-cheese.jpg",
+      "available": true
+    },
+    {
+      "id": "dr1",
+      "categoryId": "drinks",
+      "name": "موهيتو ومشروبات باردة",
+      "description": "مشروبات مثلجة بنكهات الليمون والنعناع والفواكه المنعشة.",
+      "price": 300,
+      "image": "https://dipin.com.sa/wp-content/uploads/2026/10/mashroobat-barda-mojito.webp",
+      "available": true
+    },
+    {
+      "id": "dr2",
+      "categoryId": "drinks",
+      "name": "عصائر طبيعية طازجة",
+      "description": "عصائر فواكه طبيعية محضرة طازجة بدون مواد حافظة.",
+      "price": 350,
+      "image": "https://www.tebadul.com/storage/posts/b825c7858926d822c87bdca5289d6aa59UE_840QQP.jpg",
+      "available": true
+    }
+  ]
+}

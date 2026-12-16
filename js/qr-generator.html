@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مولد QR Code للمتاجر والمطاعم</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- مكتبة QRCode.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: #f3f4f6;
+      color: #1f2937;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      background: #fff;
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    h1 {
+      font-size: 1.4rem;
+      margin-top: 0;
+      color: #111827;
+      text-align: center;
+    }
+    .form-group {
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 5px;
+      font-size: 0.9rem;
+    }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      box-sizing: border-box;
+    }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-success { background: #10b981; color: #fff; }
+    .btn-dark { background: #374151; color: #fff; }
+    
+    /* بطاقة الطباعة */
+    .qr-preview-card {
+      margin-top: 24px;
+      border: 2px dashed #9ca3af;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      background: #fff;
+    }
+    #qrcode {
+      display: flex;
+      justify-content: center;
+      margin: 16px 0;
+    }
+    #qrcode img, #qrcode canvas {
+      border: 8px solid #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .url-display {
+      font-size: 0.8rem;
+      color: #4b5563;
+      word-break: break-all;
+      background: #f9fafb;
+      padding: 8px;
+      border-radius: 8px;
+    }
+
+    /* تنسيق الطباعة */
+    @media print {
+      body * { visibility: hidden; }
+      #printable-area, #printable-area * { visibility: visible; }
+      #printable-area {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        width: 320px;
+        height: fit-content;
+        border: 3px solid #000;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>مولد رمز QR للعملاء</h1>
+
+  <div class="form-group">
+    <label>رابط الموقع الأساسي (GitHub Pages URL)</label>
+    <input type="url" id="base-url" placeholder="https://username.github.io/qr-menu-engine/" />
+  </div>
+
+  <div class="form-group">
+    <label>معرف العميل (اسم ملف JSON بدون .json)</label>
+    <input type="text" id="store-id" value="default" placeholder="مثال: cafe-paris" />
+  </div>
+
+  <div class="form-group">
+    <label>اسم المحل (يظهر على بطاقة الطباعة)</label>
+    <input type="text" id="display-name" value="برجر ماستر" />
+  </div>
+
+  <div class="form-group">
+    <label>عبارة تحفيزية أسفل الرمز</label>
+    <input type="text" id="cta-text" value="امسح الرمز لتصفح القائمة والطلب مباشرة" />
+  </div>
+
+  <button class="btn btn-primary" onclick="generateQR()">توليد رمز QR</button>
+
+  <div id="result-section" style="display:none;">
+    <div id="printable-area" class="qr-preview-card">
+      <h2 id="card-title" style="margin:0; font-size:1.3rem;"></h2>
+      <div id="qrcode"></div>
+      <p id="card-cta" style="margin:0; font-weight:700; color:#374151;"></p>
+    </div>
+
+    <p class="url-display" id="full-url-text"></p>
+
+    <div class="actions">
+      <button class="btn btn-success" onclick="downloadPNG()">تحميل PNG</button>
+      <button class="btn btn-dark" onclick="window.print()">طباعة الملصق</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // تعبئة الرابط الحالي تلقائياً كقيمة افتراضية
+  window.addEventListener("DOMContentLoaded", () => {
+    const currentBase = window.location.href.replace("qr-generator.html", "");
+    document.getElementById("base-url").value = currentBase;
+  });
+
+  function generateQR() {
+    let baseUrl = document.getElementById("base-url").value.trim();
+    const storeId = document.getElementById("store-id").value.trim();
+    const displayName = document.getElementById("display-name").value.trim();
+    const ctaText = document.getElementById("cta-text").value.trim();
+
+    if (!baseUrl || !storeId) {
+      alert("يرجى إدخال الرابط الأساسي ومعرف العميل.");
+      return;
+    }
+
+    if (!baseUrl.endsWith("/")) baseUrl += "/";
+    const finalUrl = `${baseUrl}index.html?store=${encodeURIComponent(storeId)}`;
+
+    document.getElementById("card-title").textContent = displayName;
+    document.getElementById("card-cta").textContent = ctaText;
+    document.getElementById("full-url-text").textContent = finalUrl;
+
+    const qrContainer = document.getElementById("qrcode");
+    qrContainer.innerHTML = "";
+
+    new QRCode(qrContainer, {
+      text: finalUrl,
+      width: 220,
+      height: 220,
+      colorDark: "#000000",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+
+    document.getElementById("result-section").style.display = "block";
+  }
+
+  function downloadPNG() {
+    const canvas = document.querySelector("#qrcode canvas");
+    const img = document.querySelector("#qrcode img");
+    const storeId = document.getElementById("store-id").value.trim() || "menu";
+
+    let dataUrl = "";
+    if (canvas) {
+      dataUrl = canvas.toDataURL("image/png");
+    } else if (img) {
+      dataUrl = img.src;
+    }
+
+    if (dataUrl) {
+      const link = document.createElement("a");
+      link.download = `QR-${storeId}.png`;
+      link.href = dataUrl;
+      link.click();
+    }
+  }
+</script>
+
+</body>
+</html>
